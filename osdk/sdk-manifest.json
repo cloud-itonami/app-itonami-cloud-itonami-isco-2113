@@ -1,0 +1,90 @@
+{
+  "ontologyRid": "ri.ontology.main.ontology.cloud-itonami-app-itonami-cloud-itonami-isco-211-v1",
+  "ontologyApiName": "cloudItonamiAppItonamiCloudItonamiIsco2113",
+  "ontologySha256": "46e18d7acf5c62bc4f88e014fcf4ed77a6067c1ce209584c0b38efaf6dc462be",
+  "ontologyMetadataSha256": "c8b55d7e88fa6bdc60845ff031181d017d337d3285d59e04ae4a7977b6e1811c",
+  "sdkTreeSha256": "e4744f3d3e1dd610c0dc069c803717618a04c6566b394a78a86c77c1cb156dbb",
+  "fileCount": 20,
+  "files": [
+    {
+      "path": "sdk/OntologyMetadata.ts",
+      "sha256": "377673488c25424510ad48d0cfd039183d713a27a1f9ab0152810670307be205"
+    },
+    {
+      "path": "sdk/index.ts",
+      "sha256": "b9ade40c72341bca118ee432611400ca307ad618dcd66d0d5caa7e4ecccb148b"
+    },
+    {
+      "path": "sdk/ontology/actions.ts",
+      "sha256": "12f242156a25ea4cad6c2be204dc51dd4445a2e449caff4f3e79889bd203f9c7"
+    },
+    {
+      "path": "sdk/ontology/actions/approveProposal.ts",
+      "sha256": "e56d4c1e80cb2a1b5b1cf687dda6a3c5dbf0f4a6bd77d361eef7d730f3ad966d"
+    },
+    {
+      "path": "sdk/ontology/actions/draftResearchReport.ts",
+      "sha256": "7cb761ed7c238a402e6c8ad0c0c747ee8e4e6c63fc05f579d4c81e23272f625d"
+    },
+    {
+      "path": "sdk/ontology/actions/escalateHazardousFinding.ts",
+      "sha256": "754596f252294cb8072dcd960e732ead2a3d68a98697664fefd3cdaa68fbc7cb"
+    },
+    {
+      "path": "sdk/ontology/actions/rejectEquipmentRequest.ts",
+      "sha256": "7863c3771b20eff8bb0a6b2e5934f1536543a091c83ffdc03d2844aba99d5521"
+    },
+    {
+      "path": "sdk/ontology/actions/submitLabProposal.ts",
+      "sha256": "147e563eefaa1b1c2cbed5123ede542b5f06cdad5f6c2c43be55b25fc4663436"
+    },
+    {
+      "path": "sdk/ontology/actions/verifySample.ts",
+      "sha256": "e7a5f757a32417d90292adde76ba5e67daf35c0fde5ed8a140a7709429149496"
+    },
+    {
+      "path": "sdk/ontology/agents.ts",
+      "sha256": "8e609bb71c20b858c77f0e9f90bb1319db8477b13f9f965f1a1e18524bf50881"
+    },
+    {
+      "path": "sdk/ontology/interfaces.ts",
+      "sha256": "880015bae18831f601d8d4b2bac91a534e2cc2b1b79c6e75658dbf90cf86e3b5"
+    },
+    {
+      "path": "sdk/ontology/interfaces/DomainGovernedArtifact.ts",
+      "sha256": "e233b8b53514c05f4bacd7bd3d94bd3e76901562fdafadc685a57d773c7d798b"
+    },
+    {
+      "path": "sdk/ontology/objects.ts",
+      "sha256": "530c8c9cc39e49cb51afe8f8984cd7cbff606e3b5050f7c8abe3f64ec91fe493"
+    },
+    {
+      "path": "sdk/ontology/objects/ChemistryGovernor.ts",
+      "sha256": "56cc7779d3d0f9f099afb4ddd9b5dc818f29b8fc089d04b283f6696e6de989da"
+    },
+    {
+      "path": "sdk/ontology/objects/EquipmentRequest.ts",
+      "sha256": "629c76adf94033f34d256bb629d1d20c264302e2edaabfab74d43aa50e64bb50"
+    },
+    {
+      "path": "sdk/ontology/objects/LabAdvisor.ts",
+      "sha256": "ef799a4f024ce7de869d401c0142dc195e276a730976ebc751d7d0d44fd6ce73"
+    },
+    {
+      "path": "sdk/ontology/objects/LabProposal.ts",
+      "sha256": "bff087dc5079494b762997e06c0ebfa5052790a8d7230fd2ad4cae3f6b52d5ce"
+    },
+    {
+      "path": "sdk/ontology/objects/ResearchReport.ts",
+      "sha256": "4ac390e7574a01826b1f31fc96fc1cbd6b139c754362e57aec38f451e7c2ecca"
+    },
+    {
+      "path": "sdk/ontology/objects/SampleRecord.ts",
+      "sha256": "05ee9972dfa2ad33545b8099511fdc41c37cd7a1ed6d6817e0ca0c984572dc97"
+    },
+    {
+      "path": "sdk/ontology/queries.ts",
+      "sha256": "8e609bb71c20b858c77f0e9f90bb1319db8477b13f9f965f1a1e18524bf50881"
+    }
+  ]
+}
