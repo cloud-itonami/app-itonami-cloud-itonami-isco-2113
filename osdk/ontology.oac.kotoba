@@ -1,0 +1,122 @@
+; Pure Kotoba S-form Companion Ontology for cloud-itonami/app-itonami-cloud-itonami-isco-2113
+; Conforms to kotoba/oac/v1 S-form (zero EDN reader tags, Data != Authority).
+; Primary executable OSDK SSOT: osdk/ontology.mts + osdk/runtime.mts
+
+(ontology cloud.itonami.chemlabadvisor.ontology
+  (:version 1)
+  (:schema-version "kotoba/oac/v1")
+  (:status :active-companion)
+  (:as-of "2026-12-15")
+  (:authority "cloud-itonami/app-itonami-cloud-itonami-isco-2113")
+  (:iri-base "https://itonami.cloud/ns/chem-lab-advisor#")
+
+  (class :chem-lab-advisor/LabAdvisor
+    (:extends [:kotoba/Resource])
+    (:implements [:chem-lab-advisor/DomainGovernedArtifact])
+    (:primary-key :chem-lab-advisor/advisorId)
+    (:required [:chem-lab-advisor/advisorId :chem-lab-advisor/advisorName :chem-lab-advisor/specialization :chem-lab-advisor/autonomyLevel :chem-lab-advisor/lastActiveAt])
+    (:invariant "No LabProposal may transition to an executed state without a corresponding governor review record.")
+    (:meaning "Enforces that all LabProposals submitted by a LabAdvisor must pass through the ChemistryGovernor before execution."))
+
+  (class :chem-lab-advisor/LabProposal
+    (:extends [:kotoba/Resource])
+    (:implements [:chem-lab-advisor/DomainGovernedArtifact])
+    (:primary-key :chem-lab-advisor/proposalId)
+    (:required [:chem-lab-advisor/proposalId :chem-lab-advisor/proposalType :chem-lab-advisor/title :chem-lab-advisor/detailText :chem-lab-advisor/riskLevel :chem-lab-advisor/submittedAt :chem-lab-advisor/advisorId :chem-lab-advisor/governorId])
+    (:invariant "If riskLevel equals 'safety-critical' or hazardousFlag is true on a linked SampleRecord, the proposal must be escalated and cannot be auto-a")
+    (:meaning "Guarantees that any proposal flagged as safety-critical or containing hazardous findings is escalated to a human operator."))
+
+  (class :chem-lab-advisor/ChemistryGovernor
+    (:extends [:kotoba/Resource])
+    (:implements [:chem-lab-advisor/DomainGovernedArtifact])
+    (:primary-key :chem-lab-advisor/governorId)
+    (:required [:chem-lab-advisor/governorId :chem-lab-advisor/governorName :chem-lab-advisor/enforcementScope :chem-lab-advisor/escalationThreshold :chem-lab-advisor/lastReviewAt])
+    (:invariant "If containsNovelClaim is true on a ResearchReport, reviewStatus must not be 'approved' without a documented governor integrity check.")
+    (:meaning "Ensures that research reports containing novel claims receive additional integrity review before publication."))
+
+  (class :chem-lab-advisor/SampleRecord
+    (:extends [:kotoba/Resource])
+    (:implements [:chem-lab-advisor/DomainGovernedArtifact])
+    (:primary-key :chem-lab-advisor/sampleId)
+    (:required [:chem-lab-advisor/sampleId :chem-lab-advisor/sampleLabel :chem-lab-advisor/sourceDescription :chem-lab-advisor/verificationStatus :chem-lab-advisor/hazardousFlag :chem-lab-advisor/collectedAt :chem-lab-advisor/proposalId])
+    (:invariant "A ResearchReport may only reference SampleRecords whose verificationStatus is 'verified'.")
+    (:meaning "Prevents analytical results from being reported on unverified samples."))
+
+  (class :chem-lab-advisor/ResearchReport
+    (:extends [:kotoba/Resource])
+    (:implements [:chem-lab-advisor/DomainGovernedArtifact])
+    (:primary-key :chem-lab-advisor/reportId)
+    (:required [:chem-lab-advisor/reportId :chem-lab-advisor/reportTitle :chem-lab-advisor/abstractText :chem-lab-advisor/containsNovelClaim :chem-lab-advisor/draftedAt :chem-lab-advisor/reviewStatus :chem-lab-advisor/proposalId])
+    (:invariant "If safetyClearanceRequired is true on an EquipmentRequest, the associated proposal must have a governor approval record with safety clearanc")
+    (:meaning "Blocks equipment requests that require safety clearance from being scheduled without explicit approval."))
+
+  (class :chem-lab-advisor/EquipmentRequest
+    (:extends [:kotoba/Resource])
+    (:implements [:chem-lab-advisor/DomainGovernedArtifact])
+    (:primary-key :chem-lab-advisor/requestId)
+    (:required [:chem-lab-advisor/requestId :chem-lab-advisor/equipmentName :chem-lab-advisor/requestedDurationMinutes :chem-lab-advisor/safetyClearanceRequired :chem-lab-advisor/requestedAt :chem-lab-advisor/proposalId])
+    (:invariant "Data != Authority; requires VALIDATE_ONLY before execution.")
+    (:meaning "A request for laboratory equipment time, proposed by the advisor and gated by the governor for scheduling and safety compliance."))
+
+  (relation :chem-lab-advisor/advisorProposesProposal
+    (:from :chem-lab-advisor/LabAdvisor)
+    (:to :chem-lab-advisor/LabProposal)
+    (:foreign-key :chem-lab-advisor/advisorId))
+
+  (relation :chem-lab-advisor/governorReviewsProposal
+    (:from :chem-lab-advisor/ChemistryGovernor)
+    (:to :chem-lab-advisor/LabProposal)
+    (:foreign-key :chem-lab-advisor/governorId))
+
+  (relation :chem-lab-advisor/proposalConcernsSample
+    (:from :chem-lab-advisor/LabProposal)
+    (:to :chem-lab-advisor/SampleRecord)
+    (:foreign-key :chem-lab-advisor/proposalId))
+
+  (relation :chem-lab-advisor/proposalYieldsReport
+    (:from :chem-lab-advisor/LabProposal)
+    (:to :chem-lab-advisor/ResearchReport)
+    (:foreign-key :chem-lab-advisor/proposalId))
+
+  (relation :chem-lab-advisor/proposalRequestsEquipment
+    (:from :chem-lab-advisor/LabProposal)
+    (:to :chem-lab-advisor/EquipmentRequest)
+    (:foreign-key :chem-lab-advisor/proposalId))
+
+  (action :chem-lab-advisor/submit-lab-proposal
+    (:target :chem-lab-advisor/LabProposal)
+    (:execution-protocol :validate-only-then-execute)
+    (:authority :none-data-only)
+    (:meaning "Allows the LabAdvisor to submit a new lab operation proposal for governor review."))
+
+  (action :chem-lab-advisor/approve-proposal
+    (:target :chem-lab-advisor/LabProposal)
+    (:execution-protocol :validate-only-then-execute)
+    (:authority :none-data-only)
+    (:meaning "Allows the ChemistryGovernor to approve a submitted proposal, advancing it to execution."))
+
+  (action :chem-lab-advisor/escalate-hazardous-finding
+    (:target :chem-lab-advisor/LabProposal)
+    (:execution-protocol :validate-only-then-execute)
+    (:authority :none-data-only)
+    (:meaning "Flags a proposal as safety-critical and triggers mandatory human-in-the-loop escalation."))
+
+  (action :chem-lab-advisor/verify-sample
+    (:target :chem-lab-advisor/SampleRecord)
+    (:execution-protocol :validate-only-then-execute)
+    (:authority :none-data-only)
+    (:meaning "Marks a sample record as verified after analytical confirmation."))
+
+  (action :chem-lab-advisor/draft-research-report
+    (:target :chem-lab-advisor/ResearchReport)
+    (:execution-protocol :validate-only-then-execute)
+    (:authority :none-data-only)
+    (:meaning "Creates a new research report draft from an approved proposal."))
+
+  (action :chem-lab-advisor/reject-equipment-request
+    (:target :chem-lab-advisor/EquipmentRequest)
+    (:execution-protocol :validate-only-then-execute)
+    (:authority :none-data-only)
+    (:meaning "Allows the ChemistryGovernor to deny an equipment time request based on scheduling or safety constraints."))
+
+)
