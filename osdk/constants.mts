@@ -1,11 +1,33 @@
 export const REPO_FULL_NAME = "cloud-itonami/app-itonami-cloud-itonami-isco-2113" as const;
 export const ONTOLOGY_RID = "ri.ontology.main.ontology.cloud-itonami-app-itonami-cloud-itonami-isco-211-v1" as const;
-export const ONTOLOGY_NAMESPACE = "cloud.itonami.chemlabadvisor" as const;
+export const ONTOLOGY_NAMESPACE = "cloud.itonami.isco2113" as const;
 export const ONTOLOGY_API_NAME = "cloudItonamiAppItonamiCloudItonamiIsco2113" as const;
-export const ONTOLOGY_DISPLAY_NAME = "Chemistry Lab Advisor Ontology" as const;
-export const ONTOLOGY_SUMMARY = "Governed ontology for ISCO-08 2113 (Chemists): an autonomous advisor proposes lab operations under a governor-gated actor, ensuring lab safety, sample verification, and human-in-the-loop escalation fo" as const;
-export const INTERFACE_API_NAME = "DomainGovernedArtifact" as const;
-export const SDK_PACKAGE_NAME = "@itonami/chem-lab-advisor-osdk/1" as const;
+export const ONTOLOGY_DISPLAY_NAME = "ISCO-2113 Canonical Taxonomy" as const;
+export const ONTOLOGY_SUMMARY = "ISCO-2113: cloud-itonami-isco-2113" as const;
+export const INTERFACE_API_NAME = "gov.DomainGovernedArtifact" as const;
+export const CROSS_ONTOLOGY_MODE = true as const;
+export const ONTOLOGY_VERIFICATION_STATE = "confirmed" as const;
+export const CANONICAL_PARENT_OBJECT = "oac.BunruiTaikeiScheme" as const;
+export const CANONICAL_PARENT_INTERFACE = "oac.ShokugyoGyoseiBunrui" as const;
+export const IMPORTED_ONTOLOGY_REFS = ["west-manifest.governance-core (gov.DomainGovernedArtifact, gov.RepositoryAnchor)","itonami.oac.keisan.shushu (oac.BunruiTaikeiScheme)"] as const;
+export const CROSS_ONTOLOGY_LINKS = [
+  {
+    "apiName": "isco2113ToRepositoryAnchor",
+    "fromObject": "Isco2113SchemeEntry",
+    "targetObject": "gov.RepositoryAnchor",
+    "targetOntology": "west-manifest.governance-core",
+    "foreignKey": "repositoryAnchorId"
+  },
+  {
+    "apiName": "isco2113ToCanonicalParent",
+    "fromObject": "Isco2113SchemeEntry",
+    "targetObject": "oac.BunruiTaikeiScheme",
+    "targetOntology": "itonami.oac.keisan.shushu",
+    "foreignKey": "canonicalTargetId"
+  }
+] as const;
+export const MD_DOCS_INDEXED = 7 as const;
+export const SDK_PACKAGE_NAME = "@itonami/isco-2113-osdk/1" as const;
 export const GREEN_CROSS_ADR = "ADR-2608130100" as const;
 export const CREDENTIAL_CARDS_ADR = "ADR-0093" as const;
 export const RESERVED_YATAVERSE_PORT = 8788 as const;
@@ -17,37 +39,23 @@ export const GOVERNANCE_STATUSES = ["admitted", "passed", "recorded", "blocked"]
 export type GovernanceStatus = (typeof GOVERNANCE_STATUSES)[number];
 
 export const OBJECT_TYPE_PRIMARY_KEYS = {
-  "LabAdvisor": "advisorId",
-  "LabProposal": "proposalId",
-  "ChemistryGovernor": "governorId",
-  "SampleRecord": "sampleId",
-  "ResearchReport": "reportId",
-  "EquipmentRequest": "requestId"
+  "Isco2113SchemeEntry": "schemeEntryId",
+  "Isco2113ConceptNode": "conceptNodeId",
+  "Isco2113CrosswalkEdge": "crosswalkEdgeId",
+  "Isco2113Receipt": "receiptId"
 } as const;
 export const ACTION_BINDINGS = {
-  "submit-lab-proposal": {
-    "objectType": "LabProposal",
-    "primaryKey": "proposalId"
+  "confirm-taxonomy-scheme": {
+    "objectType": "Isco2113SchemeEntry",
+    "primaryKey": "schemeEntryId"
   },
-  "approve-proposal": {
-    "objectType": "LabProposal",
-    "primaryKey": "proposalId"
+  "register-concept-node": {
+    "objectType": "Isco2113ConceptNode",
+    "primaryKey": "conceptNodeId"
   },
-  "escalate-hazardous-finding": {
-    "objectType": "LabProposal",
-    "primaryKey": "proposalId"
-  },
-  "verify-sample": {
-    "objectType": "SampleRecord",
-    "primaryKey": "sampleId"
-  },
-  "draft-research-report": {
-    "objectType": "ResearchReport",
-    "primaryKey": "reportId"
-  },
-  "reject-equipment-request": {
-    "objectType": "EquipmentRequest",
-    "primaryKey": "requestId"
+  "record-crosswalk-edge": {
+    "objectType": "Isco2113CrosswalkEdge",
+    "primaryKey": "crosswalkEdgeId"
   }
 } as const;
 export type ActionApiName = keyof typeof ACTION_BINDINGS;
