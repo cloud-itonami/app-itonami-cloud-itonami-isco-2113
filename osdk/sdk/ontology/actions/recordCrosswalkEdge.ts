@@ -8,11 +8,17 @@ import type {
 } from '@osdk/client';
 import { $osdkMetadata } from '../../OntologyMetadata.js';
 
-export namespace submitLabProposal {
+export namespace recordCrosswalkEdge {
   // Represents the definition of the parameters for the action
   export type ParamsDefinition = {
-    advisorId: {
-      displayName: 'AdvisorId';
+    canonicalTargetId: {
+      displayName: 'CanonicalTargetId';
+      multiplicity: false;
+      nullable: true;
+      type: 'string';
+    };
+    conceptNodeId: {
+      displayName: 'ConceptNodeId';
       multiplicity: false;
       nullable: true;
       type: 'string';
@@ -23,8 +29,8 @@ export namespace submitLabProposal {
       nullable: false;
       type: 'timestamp';
     };
-    detailText: {
-      displayName: 'DetailText';
+    crosswalkEdgeId: {
+      displayName: 'CrosswalkEdgeId';
       multiplicity: false;
       nullable: false;
       type: 'string';
@@ -47,38 +53,32 @@ export namespace submitLabProposal {
       nullable: false;
       type: 'string';
     };
-    governorId: {
-      displayName: 'GovernorId';
-      multiplicity: false;
-      nullable: true;
-      type: 'string';
-    };
-    proposalId: {
-      displayName: 'ProposalId';
+    mappingRelation: {
+      displayName: 'MappingRelation';
       multiplicity: false;
       nullable: false;
       type: 'string';
     };
-    proposalType: {
-      displayName: 'ProposalType';
+    ontologyVerificationState: {
+      displayName: 'OntologyVerificationState';
+      multiplicity: false;
+      nullable: true;
+      type: 'string';
+    };
+    repositoryAnchorId: {
+      displayName: 'RepositoryAnchorId';
+      multiplicity: false;
+      nullable: true;
+      type: 'string';
+    };
+    targetConceptCode: {
+      displayName: 'TargetConceptCode';
       multiplicity: false;
       nullable: false;
       type: 'string';
     };
-    riskLevel: {
-      displayName: 'RiskLevel';
-      multiplicity: false;
-      nullable: true;
-      type: 'string';
-    };
-    submittedAt: {
-      displayName: 'SubmittedAt';
-      multiplicity: false;
-      nullable: true;
-      type: 'timestamp';
-    };
-    title: {
-      displayName: 'Title';
+    targetSchemeCode: {
+      displayName: 'TargetSchemeCode';
       multiplicity: false;
       nullable: false;
       type: 'string';
@@ -98,14 +98,16 @@ export namespace submitLabProposal {
   };
 
   /**
-   * Allows the LabAdvisor to submit a new lab operation proposal for governor review.
+   * Record a verified crosswalk edge from ISCO-2113.
    */
   export interface Params {
-    readonly advisorId?: ActionParam.PrimitiveType<'string'> | null;
+    readonly canonicalTargetId?: ActionParam.PrimitiveType<'string'> | null;
+
+    readonly conceptNodeId?: ActionParam.PrimitiveType<'string'> | null;
 
     readonly createdAt: ActionParam.PrimitiveType<'timestamp'>;
 
-    readonly detailText: ActionParam.PrimitiveType<'string'>;
+    readonly crosswalkEdgeId: ActionParam.PrimitiveType<'string'>;
 
     readonly egressPermitted: ActionParam.PrimitiveType<'boolean'>;
 
@@ -113,17 +115,15 @@ export namespace submitLabProposal {
 
     readonly governanceStatus: ActionParam.PrimitiveType<'string'>;
 
-    readonly governorId?: ActionParam.PrimitiveType<'string'> | null;
+    readonly mappingRelation: ActionParam.PrimitiveType<'string'>;
 
-    readonly proposalId: ActionParam.PrimitiveType<'string'>;
+    readonly ontologyVerificationState?: ActionParam.PrimitiveType<'string'> | null;
 
-    readonly proposalType: ActionParam.PrimitiveType<'string'>;
+    readonly repositoryAnchorId?: ActionParam.PrimitiveType<'string'> | null;
 
-    readonly riskLevel?: ActionParam.PrimitiveType<'string'> | null;
+    readonly targetConceptCode: ActionParam.PrimitiveType<'string'>;
 
-    readonly submittedAt?: ActionParam.PrimitiveType<'timestamp'> | null;
-
-    readonly title: ActionParam.PrimitiveType<'string'>;
+    readonly targetSchemeCode: ActionParam.PrimitiveType<'string'>;
 
     readonly updatedAt?: ActionParam.PrimitiveType<'timestamp'> | null;
 
@@ -133,70 +133,70 @@ export namespace submitLabProposal {
   // Represents a fqn of the action
   export interface Signatures {
     /**
-     * Allows the LabAdvisor to submit a new lab operation proposal for governor review.
+     * Record a verified crosswalk edge from ISCO-2113.
      */
     applyAction<OP extends ApplyActionOptions>(
-      args: submitLabProposal.Params,
+      args: recordCrosswalkEdge.Params,
       options?: OP,
     ): Promise<ActionReturnTypeForOptions<OP>>;
 
     batchApplyAction<OP extends ApplyBatchActionOptions>(
-      args: ReadonlyArray<submitLabProposal.Params>,
+      args: ReadonlyArray<recordCrosswalkEdge.Params>,
       options?: OP,
     ): Promise<ActionReturnTypeForOptions<OP>>;
   }
 }
 
 /**
- * Allows the LabAdvisor to submit a new lab operation proposal for governor review.
+ * Record a verified crosswalk edge from ISCO-2113.
  *
  * **Note on null values:** _For optional parameters, explicitly providing a null value instead of undefined
  * can change the behavior of the applied action. If prefills are configured, null prevents them
  * from being applied. If a parameter modifies an object's property, null will clear the data from
  * the object, whereas undefined would not modify that property._
- * @param {ActionParam.PrimitiveType<"string">} [advisorId]
+ * @param {ActionParam.PrimitiveType<"string">} [canonicalTargetId]
+ * @param {ActionParam.PrimitiveType<"string">} [conceptNodeId]
  * @param {ActionParam.PrimitiveType<"timestamp">} createdAt
- * @param {ActionParam.PrimitiveType<"string">} detailText
+ * @param {ActionParam.PrimitiveType<"string">} crosswalkEdgeId
  * @param {ActionParam.PrimitiveType<"boolean">} egressPermitted
  * @param {ActionParam.PrimitiveType<"string">} executionMode
  * @param {ActionParam.PrimitiveType<"string">} governanceStatus
- * @param {ActionParam.PrimitiveType<"string">} [governorId]
- * @param {ActionParam.PrimitiveType<"string">} proposalId
- * @param {ActionParam.PrimitiveType<"string">} proposalType
- * @param {ActionParam.PrimitiveType<"string">} [riskLevel]
- * @param {ActionParam.PrimitiveType<"timestamp">} [submittedAt]
- * @param {ActionParam.PrimitiveType<"string">} title
+ * @param {ActionParam.PrimitiveType<"string">} mappingRelation
+ * @param {ActionParam.PrimitiveType<"string">} [ontologyVerificationState]
+ * @param {ActionParam.PrimitiveType<"string">} [repositoryAnchorId]
+ * @param {ActionParam.PrimitiveType<"string">} targetConceptCode
+ * @param {ActionParam.PrimitiveType<"string">} targetSchemeCode
  * @param {ActionParam.PrimitiveType<"timestamp">} [updatedAt]
  * @param {ActionParam.PrimitiveType<"string">} validationDigest
  */
-export interface submitLabProposal extends ActionDefinition<submitLabProposal.Signatures> {
+export interface recordCrosswalkEdge extends ActionDefinition<recordCrosswalkEdge.Signatures> {
   __DefinitionMetadata?: {
-    apiName: 'submitLabProposal';
-    description: 'Allows the LabAdvisor to submit a new lab operation proposal for governor review.';
-    displayName: 'Submit Lab Proposal';
+    apiName: 'recordCrosswalkEdge';
+    description: 'Record a verified crosswalk edge from ISCO-2113.';
+    displayName: 'Record Crosswalk Edge';
     modifiedEntities: {
-      LabProposal: {
+      Isco2113CrosswalkEdge: {
         created: true;
         modified: false;
       };
     };
-    parameters: submitLabProposal.ParamsDefinition;
-    rid: 'ri.action.submit-lab-proposal';
+    parameters: recordCrosswalkEdge.ParamsDefinition;
+    rid: 'ri.action.record-crosswalk-edge';
     status: 'ACTIVE';
     type: 'action';
-    unsanitizedApiName: 'submit-lab-proposal';
+    unsanitizedApiName: 'record-crosswalk-edge';
 
-    signatures: submitLabProposal.Signatures;
+    signatures: recordCrosswalkEdge.Signatures;
   };
-  apiName: 'submitLabProposal';
+  apiName: 'recordCrosswalkEdge';
   type: 'action';
-  unsanitizedApiName: 'submit-lab-proposal';
+  unsanitizedApiName: 'record-crosswalk-edge';
   osdkMetadata: typeof $osdkMetadata;
 }
 
-export const submitLabProposal: submitLabProposal = {
-  apiName: 'submitLabProposal',
+export const recordCrosswalkEdge: recordCrosswalkEdge = {
+  apiName: 'recordCrosswalkEdge',
   type: 'action',
-  unsanitizedApiName: 'submit-lab-proposal',
+  unsanitizedApiName: 'record-crosswalk-edge',
   osdkMetadata: $osdkMetadata,
 };

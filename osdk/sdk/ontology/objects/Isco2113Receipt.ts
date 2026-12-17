@@ -1,11 +1,7 @@
 import type { PropertyDef as $PropertyDef } from '@osdk/client';
 import { $osdkMetadata } from '../../OntologyMetadata.js';
 import type { $ExpectedClientVersion } from '../../OntologyMetadata.js';
-import type { LabAdvisor } from './LabAdvisor.js';
-import type { ChemistryGovernor } from './ChemistryGovernor.js';
-import type { SampleRecord } from './SampleRecord.js';
-import type { ResearchReport } from './ResearchReport.js';
-import type { EquipmentRequest } from './EquipmentRequest.js';
+import type { Isco2113SchemeEntry } from './Isco2113SchemeEntry.js';
 import type {
   PropertyKeys as $PropertyKeys,
   ObjectTypeDefinition as $ObjectTypeDefinition,
@@ -19,50 +15,40 @@ import type {
   SingleLinkAccessor as $SingleLinkAccessor,
 } from '@osdk/client';
 
-export namespace LabProposal {
+export namespace Isco2113Receipt {
   export type PropertyKeys =
-    | 'advisorId'
+    | 'canonicalTargetId'
     | 'createdAt'
-    | 'detailText'
     | 'egressPermitted'
     | 'executionMode'
     | 'governanceStatus'
-    | 'governorId'
-    | 'proposalId'
-    | 'proposalType'
-    | 'riskLevel'
-    | 'submittedAt'
-    | 'title'
+    | 'ontologyVerificationState'
+    | 'receiptId'
+    | 'repositoryAnchorId'
+    | 'rootCid'
+    | 'schemeEntryId'
+    | 'storageBackend'
     | 'updatedAt'
-    | 'validationDigest';
+    | 'validationDigest'
+    | 'verifiedAt';
 
   export interface Links {
-    readonly concernedSamples: SampleRecord.ObjectSet;
-    readonly equipmentRequests: EquipmentRequest.ObjectSet;
-    readonly proposingAdvisor: $SingleLinkAccessor<LabAdvisor>;
-    readonly reviewingGovernor: $SingleLinkAccessor<ChemistryGovernor>;
-    readonly yieldedReports: ResearchReport.ObjectSet;
+    readonly schemeEntry: $SingleLinkAccessor<Isco2113SchemeEntry>;
   }
 
   export interface Props {
     /**
      *   property status: active
      *
-     *   display name: 'AdvisorId'
+     *   display name: 'CanonicalTargetId'
      */
-    readonly advisorId: $PropType['string'] | undefined;
+    readonly canonicalTargetId: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
      *   display name: 'CreatedAt'
      */
     readonly createdAt: $PropType['timestamp'] | undefined;
-    /**
-     *   property status: active
-     *
-     *   display name: 'DetailText'
-     */
-    readonly detailText: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
@@ -84,39 +70,39 @@ export namespace LabProposal {
     /**
      *   property status: active
      *
-     *   display name: 'GovernorId'
+     *   display name: 'OntologyVerificationState'
      */
-    readonly governorId: $PropType['string'] | undefined;
+    readonly ontologyVerificationState: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
-     *   display name: 'ProposalId'
+     *   display name: 'ReceiptId'
      */
-    readonly proposalId: $PropType['string'];
+    readonly receiptId: $PropType['string'];
     /**
      *   property status: active
      *
-     *   display name: 'ProposalType'
+     *   display name: 'RepositoryAnchorId'
      */
-    readonly proposalType: $PropType['string'] | undefined;
+    readonly repositoryAnchorId: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
-     *   display name: 'RiskLevel'
+     *   display name: 'RootCid'
      */
-    readonly riskLevel: $PropType['string'] | undefined;
+    readonly rootCid: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
-     *   display name: 'SubmittedAt'
+     *   display name: 'SchemeEntryId'
      */
-    readonly submittedAt: $PropType['timestamp'] | undefined;
+    readonly schemeEntryId: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
-     *   display name: 'Title'
+     *   display name: 'StorageBackend'
      */
-    readonly title: $PropType['string'] | undefined;
+    readonly storageBackend: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
@@ -129,38 +115,44 @@ export namespace LabProposal {
      *   display name: 'ValidationDigest'
      */
     readonly validationDigest: $PropType['string'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'VerifiedAt'
+     */
+    readonly verifiedAt: $PropType['timestamp'] | undefined;
   }
   export type StrictProps = Props;
 
-  export interface ObjectSet extends $ObjectSet<LabProposal, LabProposal.ObjectSet> {}
+  export interface ObjectSet extends $ObjectSet<Isco2113Receipt, Isco2113Receipt.ObjectSet> {}
 
   export type OsdkInstance<
     OPTIONS extends never | '$rid' = never,
-    K extends keyof LabProposal.Props = keyof LabProposal.Props,
-  > = $Osdk.Instance<LabProposal, OPTIONS, K>;
+    K extends keyof Isco2113Receipt.Props = keyof Isco2113Receipt.Props,
+  > = $Osdk.Instance<Isco2113Receipt, OPTIONS, K>;
 
   /** @deprecated use OsdkInstance */
   export type OsdkObject<
     OPTIONS extends never | '$rid' = never,
-    K extends keyof LabProposal.Props = keyof LabProposal.Props,
+    K extends keyof Isco2113Receipt.Props = keyof Isco2113Receipt.Props,
   > = OsdkInstance<OPTIONS, K>;
 }
 
-export interface LabProposal extends $ObjectTypeDefinition {
+export interface Isco2113Receipt extends $ObjectTypeDefinition {
   osdkMetadata: typeof $osdkMetadata;
   type: 'object';
-  apiName: 'LabProposal';
-  primaryKeyApiName: 'proposalId';
+  apiName: 'Isco2113Receipt';
+  primaryKeyApiName: 'receiptId';
   primaryKeyType: 'string';
   __DefinitionMetadata?: {
-    objectSet: LabProposal.ObjectSet;
-    props: LabProposal.Props;
-    linksType: LabProposal.Links;
-    strictProps: LabProposal.StrictProps;
-    requiredProps: 'proposalId';
-    apiName: 'LabProposal';
-    description: 'A proposed lab operation submitted by the advisor, including sample analysis, report drafting, hazardous result flagging, or equipment time requests.';
-    displayName: 'Lab Proposal';
+    objectSet: Isco2113Receipt.ObjectSet;
+    props: Isco2113Receipt.Props;
+    linksType: Isco2113Receipt.Links;
+    strictProps: Isco2113Receipt.StrictProps;
+    requiredProps: 'receiptId';
+    apiName: 'Isco2113Receipt';
+    description: 'Content-addressed CARv2 / B2 persistence receipt for ISCO-2113.';
+    displayName: 'ISCO-2113 Yataverse Receipt';
     icon: {
       type: 'blueprint';
       color: '#2D72D2';
@@ -168,40 +160,30 @@ export interface LabProposal extends $ObjectTypeDefinition {
     };
     implements: [];
     interfaceMap: {
-      DomainGovernedArtifact: {};
+      'gov.DomainGovernedArtifact': {};
     };
     inverseInterfaceMap: {
-      DomainGovernedArtifact: {};
+      'gov.DomainGovernedArtifact': {};
     };
     links: {
-      concernedSamples: $ObjectMetadata.Link<SampleRecord, true>;
-      equipmentRequests: $ObjectMetadata.Link<EquipmentRequest, true>;
-      proposingAdvisor: $ObjectMetadata.Link<LabAdvisor, false>;
-      reviewingGovernor: $ObjectMetadata.Link<ChemistryGovernor, false>;
-      yieldedReports: $ObjectMetadata.Link<ResearchReport, true>;
+      schemeEntry: $ObjectMetadata.Link<Isco2113SchemeEntry, false>;
     };
     pluralDisplayName: '';
-    primaryKeyApiName: 'proposalId';
+    primaryKeyApiName: 'receiptId';
     primaryKeyType: 'string';
     properties: {
       /**
        *   property status: active
        *
-       *   display name: 'AdvisorId'
+       *   display name: 'CanonicalTargetId'
        */
-      advisorId: $PropertyDef<'string', 'nullable', 'single'>;
+      canonicalTargetId: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
        *   display name: 'CreatedAt'
        */
       createdAt: $PropertyDef<'timestamp', 'nullable', 'single'>;
-      /**
-       *   property status: active
-       *
-       *   display name: 'DetailText'
-       */
-      detailText: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -223,39 +205,39 @@ export interface LabProposal extends $ObjectTypeDefinition {
       /**
        *   property status: active
        *
-       *   display name: 'GovernorId'
+       *   display name: 'OntologyVerificationState'
        */
-      governorId: $PropertyDef<'string', 'nullable', 'single'>;
+      ontologyVerificationState: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'ProposalId'
+       *   display name: 'ReceiptId'
        */
-      proposalId: $PropertyDef<'string', 'non-nullable', 'single'>;
+      receiptId: $PropertyDef<'string', 'non-nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'ProposalType'
+       *   display name: 'RepositoryAnchorId'
        */
-      proposalType: $PropertyDef<'string', 'nullable', 'single'>;
+      repositoryAnchorId: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'RiskLevel'
+       *   display name: 'RootCid'
        */
-      riskLevel: $PropertyDef<'string', 'nullable', 'single'>;
+      rootCid: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'SubmittedAt'
+       *   display name: 'SchemeEntryId'
        */
-      submittedAt: $PropertyDef<'timestamp', 'nullable', 'single'>;
+      schemeEntryId: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'Title'
+       *   display name: 'StorageBackend'
        */
-      title: $PropertyDef<'string', 'nullable', 'single'>;
+      storageBackend: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -268,22 +250,28 @@ export interface LabProposal extends $ObjectTypeDefinition {
        *   display name: 'ValidationDigest'
        */
       validationDigest: $PropertyDef<'string', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'VerifiedAt'
+       */
+      verifiedAt: $PropertyDef<'timestamp', 'nullable', 'single'>;
     };
-    rid: 'ri.LabProposal';
+    rid: 'ri.Isco2113Receipt';
     status: 'ACTIVE';
-    titleProperty: 'proposalId';
+    titleProperty: 'receiptId';
     type: 'object';
     visibility: undefined;
   };
 }
 
-export const LabProposal = {
+export const Isco2113Receipt = {
   type: 'object',
-  apiName: 'LabProposal',
+  apiName: 'Isco2113Receipt',
   osdkMetadata: $osdkMetadata,
-  primaryKeyApiName: 'proposalId',
+  primaryKeyApiName: 'receiptId',
   primaryKeyType: 'string',
   internalDoNotUseMetadata: {
-    rid: 'ri.LabProposal',
+    rid: 'ri.Isco2113Receipt',
   },
-} satisfies LabProposal & { internalDoNotUseMetadata: { rid: string } } as LabProposal;
+} satisfies Isco2113Receipt & { internalDoNotUseMetadata: { rid: string } } as Isco2113Receipt;

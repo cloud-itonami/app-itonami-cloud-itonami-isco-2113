@@ -1,7 +1,7 @@
 import type { PropertyDef as $PropertyDef } from '@osdk/client';
 import { $osdkMetadata } from '../../OntologyMetadata.js';
 import type { $ExpectedClientVersion } from '../../OntologyMetadata.js';
-import type { LabProposal } from './LabProposal.js';
+import type { Isco2113ConceptNode } from './Isco2113ConceptNode.js';
 import type {
   PropertyKeys as $PropertyKeys,
   ObjectTypeDefinition as $ObjectTypeDefinition,
@@ -15,26 +15,40 @@ import type {
   SingleLinkAccessor as $SingleLinkAccessor,
 } from '@osdk/client';
 
-export namespace EquipmentRequest {
+export namespace Isco2113CrosswalkEdge {
   export type PropertyKeys =
+    | 'canonicalTargetId'
+    | 'conceptNodeId'
     | 'createdAt'
+    | 'crosswalkEdgeId'
     | 'egressPermitted'
-    | 'equipmentName'
     | 'executionMode'
     | 'governanceStatus'
-    | 'proposalId'
-    | 'requestedAt'
-    | 'requestedDurationMinutes'
-    | 'requestId'
-    | 'safetyClearanceRequired'
+    | 'mappingRelation'
+    | 'ontologyVerificationState'
+    | 'repositoryAnchorId'
+    | 'targetConceptCode'
+    | 'targetSchemeCode'
     | 'updatedAt'
     | 'validationDigest';
 
   export interface Links {
-    readonly requestingProposal: $SingleLinkAccessor<LabProposal>;
+    readonly sourceConcept: $SingleLinkAccessor<Isco2113ConceptNode>;
   }
 
   export interface Props {
+    /**
+     *   property status: active
+     *
+     *   display name: 'CanonicalTargetId'
+     */
+    readonly canonicalTargetId: $PropType['string'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'ConceptNodeId'
+     */
+    readonly conceptNodeId: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
@@ -44,15 +58,15 @@ export namespace EquipmentRequest {
     /**
      *   property status: active
      *
-     *   display name: 'EgressPermitted'
+     *   display name: 'CrosswalkEdgeId'
      */
-    readonly egressPermitted: $PropType['boolean'] | undefined;
+    readonly crosswalkEdgeId: $PropType['string'];
     /**
      *   property status: active
      *
-     *   display name: 'EquipmentName'
+     *   display name: 'EgressPermitted'
      */
-    readonly equipmentName: $PropType['string'] | undefined;
+    readonly egressPermitted: $PropType['boolean'] | undefined;
     /**
      *   property status: active
      *
@@ -68,33 +82,33 @@ export namespace EquipmentRequest {
     /**
      *   property status: active
      *
-     *   display name: 'ProposalId'
+     *   display name: 'MappingRelation'
      */
-    readonly proposalId: $PropType['string'] | undefined;
+    readonly mappingRelation: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
-     *   display name: 'RequestedAt'
+     *   display name: 'OntologyVerificationState'
      */
-    readonly requestedAt: $PropType['timestamp'] | undefined;
+    readonly ontologyVerificationState: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
-     *   display name: 'RequestedDurationMinutes'
+     *   display name: 'RepositoryAnchorId'
      */
-    readonly requestedDurationMinutes: $PropType['integer'] | undefined;
+    readonly repositoryAnchorId: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
-     *   display name: 'RequestId'
+     *   display name: 'TargetConceptCode'
      */
-    readonly requestId: $PropType['string'];
+    readonly targetConceptCode: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
-     *   display name: 'SafetyClearanceRequired'
+     *   display name: 'TargetSchemeCode'
      */
-    readonly safetyClearanceRequired: $PropType['boolean'] | undefined;
+    readonly targetSchemeCode: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
@@ -110,35 +124,35 @@ export namespace EquipmentRequest {
   }
   export type StrictProps = Props;
 
-  export interface ObjectSet extends $ObjectSet<EquipmentRequest, EquipmentRequest.ObjectSet> {}
+  export interface ObjectSet extends $ObjectSet<Isco2113CrosswalkEdge, Isco2113CrosswalkEdge.ObjectSet> {}
 
   export type OsdkInstance<
     OPTIONS extends never | '$rid' = never,
-    K extends keyof EquipmentRequest.Props = keyof EquipmentRequest.Props,
-  > = $Osdk.Instance<EquipmentRequest, OPTIONS, K>;
+    K extends keyof Isco2113CrosswalkEdge.Props = keyof Isco2113CrosswalkEdge.Props,
+  > = $Osdk.Instance<Isco2113CrosswalkEdge, OPTIONS, K>;
 
   /** @deprecated use OsdkInstance */
   export type OsdkObject<
     OPTIONS extends never | '$rid' = never,
-    K extends keyof EquipmentRequest.Props = keyof EquipmentRequest.Props,
+    K extends keyof Isco2113CrosswalkEdge.Props = keyof Isco2113CrosswalkEdge.Props,
   > = OsdkInstance<OPTIONS, K>;
 }
 
-export interface EquipmentRequest extends $ObjectTypeDefinition {
+export interface Isco2113CrosswalkEdge extends $ObjectTypeDefinition {
   osdkMetadata: typeof $osdkMetadata;
   type: 'object';
-  apiName: 'EquipmentRequest';
-  primaryKeyApiName: 'requestId';
+  apiName: 'Isco2113CrosswalkEdge';
+  primaryKeyApiName: 'crosswalkEdgeId';
   primaryKeyType: 'string';
   __DefinitionMetadata?: {
-    objectSet: EquipmentRequest.ObjectSet;
-    props: EquipmentRequest.Props;
-    linksType: EquipmentRequest.Links;
-    strictProps: EquipmentRequest.StrictProps;
-    requiredProps: 'requestId';
-    apiName: 'EquipmentRequest';
-    description: 'A request for laboratory equipment time, proposed by the advisor and gated by the governor for scheduling and safety compliance.';
-    displayName: 'Equipment Request';
+    objectSet: Isco2113CrosswalkEdge.ObjectSet;
+    props: Isco2113CrosswalkEdge.Props;
+    linksType: Isco2113CrosswalkEdge.Links;
+    strictProps: Isco2113CrosswalkEdge.StrictProps;
+    requiredProps: 'crosswalkEdgeId';
+    apiName: 'Isco2113CrosswalkEdge';
+    description: 'Deterministic typed crosswalk link connecting ISCO-2113 concepts to external registries.';
+    displayName: 'ISCO-2113 Crosswalk Edge';
     icon: {
       type: 'blueprint';
       color: '#2D72D2';
@@ -146,18 +160,30 @@ export interface EquipmentRequest extends $ObjectTypeDefinition {
     };
     implements: [];
     interfaceMap: {
-      DomainGovernedArtifact: {};
+      'gov.DomainGovernedArtifact': {};
     };
     inverseInterfaceMap: {
-      DomainGovernedArtifact: {};
+      'gov.DomainGovernedArtifact': {};
     };
     links: {
-      requestingProposal: $ObjectMetadata.Link<LabProposal, false>;
+      sourceConcept: $ObjectMetadata.Link<Isco2113ConceptNode, false>;
     };
     pluralDisplayName: '';
-    primaryKeyApiName: 'requestId';
+    primaryKeyApiName: 'crosswalkEdgeId';
     primaryKeyType: 'string';
     properties: {
+      /**
+       *   property status: active
+       *
+       *   display name: 'CanonicalTargetId'
+       */
+      canonicalTargetId: $PropertyDef<'string', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'ConceptNodeId'
+       */
+      conceptNodeId: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -167,15 +193,15 @@ export interface EquipmentRequest extends $ObjectTypeDefinition {
       /**
        *   property status: active
        *
-       *   display name: 'EgressPermitted'
+       *   display name: 'CrosswalkEdgeId'
        */
-      egressPermitted: $PropertyDef<'boolean', 'nullable', 'single'>;
+      crosswalkEdgeId: $PropertyDef<'string', 'non-nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'EquipmentName'
+       *   display name: 'EgressPermitted'
        */
-      equipmentName: $PropertyDef<'string', 'nullable', 'single'>;
+      egressPermitted: $PropertyDef<'boolean', 'nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -191,33 +217,33 @@ export interface EquipmentRequest extends $ObjectTypeDefinition {
       /**
        *   property status: active
        *
-       *   display name: 'ProposalId'
+       *   display name: 'MappingRelation'
        */
-      proposalId: $PropertyDef<'string', 'nullable', 'single'>;
+      mappingRelation: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'RequestedAt'
+       *   display name: 'OntologyVerificationState'
        */
-      requestedAt: $PropertyDef<'timestamp', 'nullable', 'single'>;
+      ontologyVerificationState: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'RequestedDurationMinutes'
+       *   display name: 'RepositoryAnchorId'
        */
-      requestedDurationMinutes: $PropertyDef<'integer', 'nullable', 'single'>;
+      repositoryAnchorId: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'RequestId'
+       *   display name: 'TargetConceptCode'
        */
-      requestId: $PropertyDef<'string', 'non-nullable', 'single'>;
+      targetConceptCode: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'SafetyClearanceRequired'
+       *   display name: 'TargetSchemeCode'
        */
-      safetyClearanceRequired: $PropertyDef<'boolean', 'nullable', 'single'>;
+      targetSchemeCode: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -231,21 +257,21 @@ export interface EquipmentRequest extends $ObjectTypeDefinition {
        */
       validationDigest: $PropertyDef<'string', 'nullable', 'single'>;
     };
-    rid: 'ri.EquipmentRequest';
+    rid: 'ri.Isco2113CrosswalkEdge';
     status: 'ACTIVE';
-    titleProperty: 'requestId';
+    titleProperty: 'crosswalkEdgeId';
     type: 'object';
     visibility: undefined;
   };
 }
 
-export const EquipmentRequest = {
+export const Isco2113CrosswalkEdge = {
   type: 'object',
-  apiName: 'EquipmentRequest',
+  apiName: 'Isco2113CrosswalkEdge',
   osdkMetadata: $osdkMetadata,
-  primaryKeyApiName: 'requestId',
+  primaryKeyApiName: 'crosswalkEdgeId',
   primaryKeyType: 'string',
   internalDoNotUseMetadata: {
-    rid: 'ri.EquipmentRequest',
+    rid: 'ri.Isco2113CrosswalkEdge',
   },
-} satisfies EquipmentRequest & { internalDoNotUseMetadata: { rid: string } } as EquipmentRequest;
+} satisfies Isco2113CrosswalkEdge & { internalDoNotUseMetadata: { rid: string } } as Isco2113CrosswalkEdge;
